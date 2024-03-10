@@ -24,24 +24,17 @@ def get_joke() :
   result = ('joke category: '+data['category']+'\n'+data['joke'])
   return(result)
 
-def addBanWords(word):
-  if "bannedWords" in db.keys():
-    bannedW = db["bannedWords"]
-    bannedW.append(word)
-    db["bannedWords"] = bannedW
-  else:
-    db["bannedWords"] = [word]
 
-def deleteBan(word):
-  num = 0
-  bannedW = db["bannedWords"]
-  for i in range(len(bannedW)):
-    if bannedW[i] == word:
-      del bannedW[i]
-      db["bannedWords"] = bannedW
-
-def clearBan():
-  db["bannedWords"] = []
+def manage_ban_words(action, word=None):
+  banned_words = db.get("bannedWords", [])
+  if action == "add":
+    banned_words.append(word)
+  elif action == "delete":
+    banned_words = [bw for bw in banned_words if bw != word]
+  elif action == "clear":
+    banned_words = []
+  db["bannedWords"] = banned_words
+  return banned_words
 
 @client.event
 async def on_ready():
