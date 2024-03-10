@@ -16,6 +16,7 @@ downWords = ["Procrastinate","procrastinate","Procrastinating","procrastinating"
 intents = discord.Intents.default()
 intents.message_content = True
 client = discord.Client(intents=intents)
+#set the prefix to '!'.
 client = commands.Bot(command_prefix='!',intents=intents)
 
 def get_joke() :
@@ -35,6 +36,11 @@ def manage_ban_words(action, word=None):
     banned_words = []
   db["bannedWords"] = banned_words
   return banned_words
+
+def thread_remind(user, delay, message):
+  time.sleep(delay)
+  #schedule the asynchronous operation to run in the main event loop.
+  client.loop.create_task(user.send("REMINDER : "+message))
 
 @client.event
 async def on_ready():
@@ -161,8 +167,7 @@ async def reminderSec(ctx, user: discord.Member, *, message=None):
   
   if sec.content.isdigit() and int(sec.content) > 0:
     await ctx.reply("A reminder have been set for " + str(user.name).upper() + ", a DM will be send to them shortly after " + str(sec.content) + " second(s).")
-    await asyncio.sleep(int(sec.content))
-    await user.send("REMINDER : "+message)
+    threading.Thread(target=thread_remind, args=(user, int(sec.content), message)).start()
   else:
     print("Invalid input!")
 
@@ -174,8 +179,7 @@ async def reminderMin(ctx, user: discord.Member, *, message=None):
   if min.content.isdigit() and int(min.content) > 0:
     m = int(min.content) * 60
     await ctx.reply("A reminder have been set for " + str(user.name).upper() + ", a DM will be send to them shortly after " + str(min.content) + " minute(s).")
-    await asyncio.sleep(m)
-    await user.send("REMINDER : "+message)
+    threading.Thread(target=thread_remind, args=(user, m, message)).start()
   else:
     print("Invalid input!")
 
@@ -187,8 +191,7 @@ async def reminderH(ctx, user: discord.Member, *, message=None):
   if hour.content.isdigit() and int(hour.content) > 0:
     h = int(hour.content) * 3600
     await ctx.reply("A reminder have been set for " + str(user.name).upper() + ", a DM will be send to them shortly after " + str(hour.content) + " hour(s).")
-    await asyncio.sleep(h)
-    await user.send("REMINDER : "+message)
+    threading.Thread(target=thread_remind, args=(user, h, message)).start()
   else:
     print("Invalid input!")
 
