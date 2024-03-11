@@ -172,43 +172,51 @@ async def clearBan(ctx):
 @client.command()
 async def banWords(ctx):
     await ctx.send(f"Current banned words: {', '.join(db.get('bannedWords', []))}")
+
+
 ##############################################
-#sending DM to user function
+# sending DM to user function
 
 @client.command()
 async def reminderSec(ctx, user: discord.Member, *, message=None):
-  await ctx.reply("Please reply me how many second(s) you want")
-  sec = await client.wait_for('message',check = lambda m: m.author.id == ctx.author.id)
-  
-  if sec.content.isdigit() and int(sec.content) > 0:
-    await ctx.reply("A reminder have been set for " + str(user.name).upper() + ", a DM will be send to them shortly after " + str(sec.content) + " second(s).")
-    threading.Thread(target=thread_remind, args=(user, int(sec.content), message)).start()
-  else:
-    print("Invalid input!")
+    await ctx.reply("Please reply me how many second(s) you want")
+    sec = await client.wait_for('message', check=lambda m: m.author.id == ctx.author.id)
+
+    if sec.content.isdigit() and int(sec.content) > 0:
+        await ctx.reply("A reminder have been set for " + str(
+            user.name).upper() + ", a DM will be send to them shortly after " + str(sec.content) + " second(s).")
+        threading.Thread(target=thread_remind, args=(user, int(sec.content), message)).start()
+    else:
+        print("Invalid input!")
+
 
 @client.command()
 async def reminderMin(ctx, user: discord.Member, *, message=None):
-  await ctx.reply("Please reply me how many miniute(s) you want")
-  min = await client.wait_for('message',check = lambda m: m.author.id == ctx.author.id)
-  
-  if min.content.isdigit() and int(min.content) > 0:
-    m = int(min.content) * 60
-    await ctx.reply("A reminder have been set for " + str(user.name).upper() + ", a DM will be send to them shortly after " + str(min.content) + " minute(s).")
-    threading.Thread(target=thread_remind, args=(user, m, message)).start()
-  else:
-    print("Invalid input!")
+    await ctx.reply("Please reply me how many miniute(s) you want")
+    min = await client.wait_for('message', check=lambda m: m.author.id == ctx.author.id)
+
+    if min.content.isdigit() and int(min.content) > 0:
+        m = int(min.content) * 60
+        await ctx.reply("A reminder have been set for " + str(
+            user.name).upper() + ", a DM will be send to them shortly after " + str(min.content) + " minute(s).")
+        threading.Thread(target=thread_remind, args=(user, m, message)).start()
+    else:
+        print("Invalid input!")
+
 
 @client.command()
 async def reminderH(ctx, user: discord.Member, *, message=None):
-  await ctx.reply("Please reply me how many hour(s) you want")
-  hour = await client.wait_for('message',check = lambda m: m.author.id == ctx.author.id)
-  
-  if hour.content.isdigit() and int(hour.content) > 0:
-    h = int(hour.content) * 3600
-    await ctx.reply("A reminder have been set for " + str(user.name).upper() + ", a DM will be send to them shortly after " + str(hour.content) + " hour(s).")
-    threading.Thread(target=thread_remind, args=(user, h, message)).start()
-  else:
-    print("Invalid input!")
+    await ctx.reply("Please reply me how many hour(s) you want")
+    hour = await client.wait_for('message', check=lambda m: m.author.id == ctx.author.id)
+
+    if hour.content.isdigit() and int(hour.content) > 0:
+        h = int(hour.content) * 3600
+        await ctx.reply("A reminder have been set for " + str(
+            user.name).upper() + ", a DM will be send to them shortly after " + str(hour.content) + " hour(s).")
+        threading.Thread(target=thread_remind, args=(user, h, message)).start()
+    else:
+        print("Invalid input!")
+
 
 server_runner()
 client.run(os.getenv("TOKEN"))
