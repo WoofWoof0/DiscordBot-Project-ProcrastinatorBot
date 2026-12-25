@@ -45,3 +45,7 @@ Python, discord.py, Flask, Replit Database, JokeAPI, UptimeRobot
 
 - Uses `from replit import db`, so it only runs on Replit.
 - Two small bugs to fix later: `!roll` uses `randrange(7)`, which can return 0. In `!delBan`, the reply line "{0.} has been deleted..." is a broken format string, so the bot errors after deleting the word.
+
+## LICENSE
+
+MIT
