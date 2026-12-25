@@ -1,2 +1,4 @@
 discord
 replit
+flask
+requests
